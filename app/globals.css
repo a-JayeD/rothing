@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-forest: #234b35;
+  --color-forest-dark: #18372a;
+  --color-leaf: #315e40;
+  --color-paddy: #78966a;
+  --color-paddy-soft: #dfe6d3;
+  --color-river: #7eaab5;
+  --color-river-soft: #dbe8ea;
+  --color-cream: #f7f5ed;
+  --color-paper: #fcfcf8;
+  --color-earth: #a17c59;
+  --color-earth-dark: #7d5d3f;
+  --color-ink: #1d2b23;
+  --color-ink-soft: #55645a;
+  --color-line: #dedccd;
+  --color-danger: #a13d2d;
+
+  --font-sans: var(--font-manrope), var(--font-hind), system-ui, sans-serif;
+  --font-display: var(--font-tiro), var(--font-tiro-latin), var(--font-hind), serif;
+
+  --shadow-lift: 0 1px 2px rgb(29 43 35 / 0.06), 0 12px 32px -12px rgb(29 43 35 / 0.28);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-paddy);
+    color: var(--color-white);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-river);
+    outline-offset: 3px;
+  }
+  button,
+  select,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  dialog {
+    margin: auto;
+  }
+}
+
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23315e40' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.1rem;
+    padding-right: 2.4rem;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Map */
+.explorer .maplibregl-map {
+  font-family: inherit;
+}
+.explorer .maplibregl-canvas:focus-visible {
+  outline-offset: -3px;
+}
+.explorer .maplibregl-marker {
+  will-change: transform;
+}
+.explorer .maplibregl-ctrl-attrib {
+  background: rgb(252 252 248 / 0.85);
+  font-size: 11px;
+  border-radius: 10px;
+}
+.explorer .maplibregl-cooperative-gesture-screen {
+  background: rgb(24 55 42 / 0.55);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.pin-in {
+  animation: pin-in 0.45s var(--ease-out-soft) both;
+}
+.card-in {
+  animation: card-in 0.28s var(--ease-out-soft) both;
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.7);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes hero-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+/* Plain CSS, so the first words appear before any script has loaded. */
+.rise {
+  animation: rise 1s var(--ease-out-soft) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+.hero-drift {
+  animation: hero-drift 14s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
