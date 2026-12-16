@@ -13,7 +13,7 @@
     "admin:create": "tsx --env-file=.env.local scripts/create-admin.ts",
     "images:upload": "tsx --env-file=.env.local scripts/upload-images.ts",
     "videos:import": "tsx --env-file=.env.local scripts/import-videos.ts",
-    "videos:preview": "tsx scripts/import-videos.ts --preview",
+    "videos:preview": "tsx --env-file=.env.local scripts/import-videos.ts --preview",
     "geo:build": "node scripts/build-geo.mjs",
     "geo:relief": "node scripts/build-relief.mjs"
   },

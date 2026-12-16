@@ -1,0 +1,151 @@
+PUT THE ROTHING WEBSITE ONLINE WITH RENDER
+==========================================
+
+You need: a GitHub account, a Render account (render.com), and a Supabase
+account (supabase.com).
+
+You can skip Part 1 for a first look. The site then goes online with the 23
+preview videos, but the admin dashboard stays switched off until Part 1 is done.
+
+
+PART 1 - SUPABASE (database, login and pictures)
+------------------------------------------------
+
+1. Create a project at supabase.com.
+
+2. Open SQL Editor, paste everything from  supabase/schema.sql  and press Run.
+   Do this BEFORE Part 3. With the Supabase keys set but no tables, the build
+   on Render fails.
+
+3. Open Authentication > Sign In / Providers and turn OFF
+   "Allow new users to sign up".
+
+4. In the project folder, copy  .env.example  to a new file named  .env.local
+   and fill in the values from Supabase > Project Settings > API Keys.
+
+5. In a terminal in the project folder, run:
+
+      npm install
+      npm run admin:create -- your-email@example.com
+      npm run videos:import -- rothing.txt
+
+   If you have img1.jpg, img2.jpg, img3.jpg and rothing.jpg in a folder:
+
+      npm run images:upload -- E:\rothing\rothing_images
+
+These commands run on your own computer, never on Render.
+
+
+PART 2 - GITHUB (send the code)
+-------------------------------
+
+In a terminal in the project folder, run these one at a time:
+
+      git add .
+      git status
+
+Look through the list. ".env.local" must NOT be in it. Then:
+
+      git commit -m "RoThing website"
+      git push -u origin main
+
+
+PART 3 - RENDER (put it online)
+-------------------------------
+
+1. In Render, choose New > Web Service. (Not "Static Site": the dashboard needs
+   a running server.)
+
+2. Connect GitHub and choose the repository  a-JayeD/rothing
+
+3. Fill in:
+
+      Name             rothing
+      Language         Node
+      Branch           main
+      Region           Singapore if offered (closest to Bangladesh)
+      Root Directory   leave empty
+      Build Command    npm ci --include=dev && npm run build
+      Start Command    npm start
+      Instance Type    see "Free or paid" below
+
+4. Under Environment Variables add:
+
+      NODE_VERSION                            24.13.0
+      NEXT_PUBLIC_SITE_URL                    https://rothing.onrender.com
+      NEXT_PUBLIC_SUPABASE_URL                your Supabase project address
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY    your publishable key
+
+   - If Render gives you a different address, use that one for
+     NEXT_PUBLIC_SITE_URL.
+   - Skipped Part 1? Leave out the two SUPABASE lines.
+   - Do NOT add SUPABASE_SECRET_KEY. Anyone who gets that key can change
+     everything, and the website does not need it.
+   - Do not add PORT or NODE_ENV. Render handles those.
+
+5. Press Create Web Service and wait until it says "Live".
+
+
+PART 4 - CHECK IT
+-----------------
+
+[ ] The home page opens and the map appears
+[ ] A pin opens its videos, and a video plays
+[ ] /admin sends you to the login page
+[ ] You can sign in
+[ ] Add a video as a draft, then delete it
+
+
+FREE OR PAID
+------------
+
+Free: the site goes to sleep after 15 minutes without visitors. The next
+visitor waits about a minute while it wakes up. After waking, the first visit
+can also show the videos and pictures as they were at the last deploy. Refresh
+after a few seconds to see the newest. Nothing is lost: it is all in Supabase.
+
+Paid: the site stays awake, so neither of these happens day to day. Choose this
+before you share the address with your followers. Check Render for the price.
+
+
+LATER
+-----
+
+Add videos, pictures or text
+   Use the dashboard at /admin. No new deploy is needed.
+
+Change the code
+   git add .
+   git commit -m "what you changed"
+   git push
+   Render then deploys the new version by itself.
+
+Change an environment variable
+   Save it in Render and deploy again. The NEXT_PUBLIC values are built into
+   the site, so a restart alone does not change them.
+
+Use your own domain
+   Render > your service > Settings > Custom Domains. Add the domain and copy
+   the DNS records shown there to the company you bought it from. Then change
+   NEXT_PUBLIC_SITE_URL to the new address and deploy again.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+
+Build fails with "Could not read ... from Supabase"
+   Run supabase/schema.sql (Part 1, step 2), check the two SUPABASE values, and
+   make sure the Supabase project is not paused.
+
+Build fails with "out of memory"
+   The free instance was too small for the build. Choose a larger one.
+
+/admin says "Connect Supabase to use the dashboard"
+   The two SUPABASE values are missing. Add them and deploy again.
+
+"This account is not allowed to manage the website"
+   Run the admin:create command again with that email address.
+
+A new video has no title or cover
+   Facebook sometimes refuses requests from servers. Edit the video in the
+   dashboard and add them yourself.
